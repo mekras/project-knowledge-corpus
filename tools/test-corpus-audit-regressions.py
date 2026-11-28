@@ -881,6 +881,59 @@ def test_agent_reports_unavailable_source() -> None:
             raise AssertionError("unchecked source received a reviewed baseline")
 
 
+def test_previous_impact_report_does_not_fail_pending_review() -> None:
+    fixture = ROOT / ".apm/skills/kc-pipeline/evals/script-fixtures/external-observation"
+    with tempfile.TemporaryDirectory(dir=ROOT, prefix=".corpus-review.local.") as temporary:
+        root = Path(temporary)
+        shutil.copytree(fixture, root, dirs_exist_ok=True)
+        BASE.write(root / ".gitignore", ".local/\n")
+        git_init(root)
+        report_path = root / ".local/impact.yml"
+        previous_report = report_path.read_text(encoding="utf-8")
+        run(root, "--run-pipeline")
+        previous_run = state(root)["run_id"]
+
+        # The provider now reports a change to the previously added unit.
+        provider = root / "provider.py"
+        provider.write_text(provider.read_text(encoding="utf-8").replace('"a" * 64', '"b" * 64'), encoding="utf-8")
+        for stage in ("concepts", "impact_audit"):
+            BASE.remove_stage_commands(root, stage)
+        BASE.write(root / ".local/concepts.md", "Понятия сверены.\n")
+
+        started = run(root, "--run-pipeline", expected=12)
+        pending = state(root)
+        assert pending["run_id"] != previous_run
+        assert pending["index_sync"]["delta"]["sources"][0]["changed"] == ["CARD-X"]
+        assert pending["status"] == pending["owner_summary"]["status"] == "awaiting_agent_task"
+        assert pending["owner_summary"]["units"]["changed"] == 1
+        assert not pending["owner_summary"]["no_change_findings"]
+        assert "impact_report_invalid" not in started.stdout
+        closed = run(root, "--complete-global-stage", "concepts", "--evidence", ".local/concepts.md")
+        assert "impact_report_invalid" not in closed.stdout
+        assert state(root)["completed_global_stages"] == ["concepts"]
+
+        close_impact = ("--complete-global-stage", "impact_audit", "--evidence", ".local/impact.yml")
+        refused = run(root, *close_impact, expected=2)
+        assert "вне текущей дельты источника" in refused.stderr
+        assert state(root)["completed_global_stages"] == ["concepts"]
+        assert report_path.read_text(encoding="utf-8") == previous_report
+
+        # An upgraded controller may resume a state written by the old controller.
+        saved = state(root)
+        saved["owner_summary"].update(status="failed", reason_code="impact_report_invalid")
+        BASE.write(root / ".local/state/corpus-pipeline.json", json.dumps(saved))
+        report_path.write_text(previous_report.replace("- added", "- changed"), encoding="utf-8")
+        accepted = run(root, *close_impact)
+        assert "impact_report_invalid" not in accepted.stdout
+        assert state(root)["owner_summary"] is None
+        run(root, "--run-pipeline")
+        final = state(root)
+        assert final["run_id"] == pending["run_id"]
+        assert final["status"] == final["owner_summary"]["status"] == "completed"
+        assert "corpus_validation" in final["completed_global_stages"]
+        assert [finding["id"] for finding in final["owner_summary"]["no_change_findings"]] == ["card-x-reviewed"]
+
+
 def test_statement_coverage_requires_every_delta_statement() -> None:
     """Each new or content-changed statement must be named by at least one finding."""
     with tempfile.TemporaryDirectory() as temporary:
@@ -976,6 +1029,7 @@ def main() -> int:
     test_repeated_propose_only_is_unique()
     test_adversarial_eligibility_and_surface_contracts()
     test_agent_template_matches_validator_and_controller()
+    test_previous_impact_report_does_not_fail_pending_review()
     test_statement_coverage_requires_every_delta_statement()
     print("Аудиторские регрессионные сценарии прошли.")
     return 0
