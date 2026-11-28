@@ -1,13 +1,13 @@
 lockfile_version: '1'
-generated_at: '2026-11-28T07:56:09.880525+00:00'
+generated_at: '2026-11-28T15:49:08.609773+00:00'
 apm_version: 0.33.0
 dependencies:
 - repo_url: mekras/apm-marketplace
   name: ai-dev-team
   host: github.com
-  resolved_commit: 34b3fb3604cefda6a514f8b040c2dd556e88b777
-  resolved_ref: ai-dev-team--v1.5.5
-  version: 1.5.5
+  resolved_commit: 7b14e9a6a858d063902ed1ed11acd3de5792313d
+  resolved_ref: ai-dev-team--v1.5.9
+  version: 1.5.9
   virtual_path: packages/ai-dev-team
   is_virtual: true
   package_type: apm_package
@@ -980,24 +980,24 @@ dependencies:
     .agents/skills/ait-req-revalidation/evals/triggers.json: sha256:be5d7e2e69f7eaa9750b3853946dd30532d89085ad8112df6ebfebd6f6bc3bb9
     .agents/skills/ait-req-specification/SKILL.md: sha256:c3ddb7d76541306f57f943983d32dc314e577a74c2dec0bc75c72f867b62b762
     .agents/skills/ait-req-specification/evals/fixtures/sms-threat-model.md: sha256:eef1a7950f62719055675fd749db1c5d4577cedfe00f84168bc08eb49a4bd211
-    .agents/skills/ait-req-specification/evals/result-scenarios.json: sha256:bf084346fa6a50095ff1d2c5dd7a69b66d5fa67cff09815f32bfe824ad176adf
+    .agents/skills/ait-req-specification/evals/result-scenarios.json: sha256:833b15e3bdd4930ba588a2a0217dd335ad7391da24e333678e19a63a65f81e58
     .agents/skills/ait-req-specification/evals/triggers.json: sha256:eceb16b743bfba7f8c1ee933552e51df05ccd3efa78bb242ca623898ca1d66d5
     .agents/skills/ait-req-specification/references/gost-tech-task.md: sha256:8b6e16ee1ea44b5a3f1a6d5561e705d13578389392d3c440b43026351b3324ab
     .agents/skills/ait-req-specification/references/maintainability-requirements.md: sha256:6cf5de5e7e4339724c37eb1b0a13b8fb5d6c5df116bb2a1a12b5423c88d69d5f
     .agents/skills/ait-req-specification/references/quality-characteristics.md: sha256:5b9ae9ccdf90048ec3259b09c7d6204cfb47ed084454f1b97ccfaf52402472e6
     .agents/skills/ait-req-specification/references/reliability-requirements.md: sha256:404cbc365dcca516085cbfa1540c978b504a46c39aec93e2f1483834ae36a12c
     .agents/skills/ait-req-specification/references/use-case-templates.md: sha256:6034bf65a7130b0b6a191a4353607d6f75ab462d4f04d5c6ae75f11c0642f145
-    .agents/skills/ait-req-validation/SKILL.md: sha256:8f5552df91f37a657d160dfe0550369bbac847601330caef9e122ecb78ac5865
-    .agents/skills/ait-req-validation/evals/result-scenarios.json: sha256:55518db6311803757e25354e95783abaa5d10d4a4f3591ef6b8f216d749acda7
+    .agents/skills/ait-req-validation/SKILL.md: sha256:5d4b282e76f00228ea5b9aba03698328f2f14dd4d5ff01c146ad140fc2212411
+    .agents/skills/ait-req-validation/evals/result-scenarios.json: sha256:1370964dfa27b4740f23740d5bcc4f7d0206cfed975c52345cabff69c9cd916a
     .agents/skills/ait-req-validation/evals/triggers.json: sha256:51f0be0044202c0e2e11d90b11cb97e79eeddfe6b09be05a76ecb3b7f223ac0d
-    .agents/skills/ait-routing/SKILL.md: sha256:8e71fe03398b431c14f2dfb827bfe4ed17da19eafcf00660cad419552bfffd46
-    .agents/skills/ait-routing/evals/result-scenarios.json: sha256:4c805b784539ad389bda41175e0d40c657def56c265fc366cd5ab0bc7015715c
+    .agents/skills/ait-routing/SKILL.md: sha256:73b348da0a189747544c928dc98daff8643bc5add62bc2a1a0702012ef1b0eb7
+    .agents/skills/ait-routing/evals/result-scenarios.json: sha256:a259cea2d9bc3d68b737ff46e4b0ca759119e45771f56c053b7912afec702220
     .agents/skills/ait-routing/evals/triggers.json: sha256:568769476ad7b8c50c3589127f8ac1aaf31d3efce54265716cf962b29ce2750f
-    .agents/skills/ait-routing/references/complexity-in-software-development.md: sha256:086d49ffc1ec00825038ed6ff71649e938510aeb27ee9803d25171fdd6bbc75d
+    .agents/skills/ait-routing/references/complexity-in-software-development.md: sha256:7db9a46fd82f33ae2f817bb8d93dafec1c1a2a6afcef9d28a59e5225814dd84c
     .agents/skills/ait-routing/references/complexity-reduction-tools.md: sha256:e6bd34d7ac19c4c2175790bebb0a97e99ecf6886ba2d40a98dfd72681f91a838
     .agents/skills/ait-routing/references/repository-transition.md: sha256:98fe42c66384fa188333623ff486116033e49e45673279fe83b3007daa53eaa8
     .agents/skills/ait-routing/references/skill-index.md: sha256:f31bcae6e14cbd9eb5b55b9a509746f0a7806e6cd03a84272b3b707ef2b93288
-    .agents/skills/ait-routing/references/task-execution.md: sha256:6301c7023d82a59936c475e39f8e1998ee6d98fb4e5fa7318271cce62420e87d
+    .agents/skills/ait-routing/references/task-execution.md: sha256:3d49e2f504dae4215a87308c57503e5a7040516fe99241fa8f7a3536e7df56e5
     .agents/skills/ait-scrum/SKILL.md: sha256:d592e5d0f2315a2999dbacdbdf9dbd12250f2433ebb3effc32a46461a352ca1a
     .agents/skills/ait-scrum/evals/triggers.json: sha256:e04873eaeb1ca9cf70ef88ff8ecc119b9e1293bd06f7058a9e0d1d57e4968749
     .agents/skills/ait-scrum/references/adoption-scaling.md: sha256:a44f7f4f1e85978cccda2f221c46b06daadc900fcea2e9ea3053f93aa2828302
@@ -1318,24 +1318,24 @@ dependencies:
     .claude/skills/ait-req-revalidation/evals/triggers.json: sha256:be5d7e2e69f7eaa9750b3853946dd30532d89085ad8112df6ebfebd6f6bc3bb9
     .claude/skills/ait-req-specification/SKILL.md: sha256:c3ddb7d76541306f57f943983d32dc314e577a74c2dec0bc75c72f867b62b762
     .claude/skills/ait-req-specification/evals/fixtures/sms-threat-model.md: sha256:eef1a7950f62719055675fd749db1c5d4577cedfe00f84168bc08eb49a4bd211
-    .claude/skills/ait-req-specification/evals/result-scenarios.json: sha256:bf084346fa6a50095ff1d2c5dd7a69b66d5fa67cff09815f32bfe824ad176adf
+    .claude/skills/ait-req-specification/evals/result-scenarios.json: sha256:833b15e3bdd4930ba588a2a0217dd335ad7391da24e333678e19a63a65f81e58
     .claude/skills/ait-req-specification/evals/triggers.json: sha256:eceb16b743bfba7f8c1ee933552e51df05ccd3efa78bb242ca623898ca1d66d5
     .claude/skills/ait-req-specification/references/gost-tech-task.md: sha256:8b6e16ee1ea44b5a3f1a6d5561e705d13578389392d3c440b43026351b3324ab
     .claude/skills/ait-req-specification/references/maintainability-requirements.md: sha256:6cf5de5e7e4339724c37eb1b0a13b8fb5d6c5df116bb2a1a12b5423c88d69d5f
     .claude/skills/ait-req-specification/references/quality-characteristics.md: sha256:5b9ae9ccdf90048ec3259b09c7d6204cfb47ed084454f1b97ccfaf52402472e6
     .claude/skills/ait-req-specification/references/reliability-requirements.md: sha256:404cbc365dcca516085cbfa1540c978b504a46c39aec93e2f1483834ae36a12c
     .claude/skills/ait-req-specification/references/use-case-templates.md: sha256:6034bf65a7130b0b6a191a4353607d6f75ab462d4f04d5c6ae75f11c0642f145
-    .claude/skills/ait-req-validation/SKILL.md: sha256:8f5552df91f37a657d160dfe0550369bbac847601330caef9e122ecb78ac5865
-    .claude/skills/ait-req-validation/evals/result-scenarios.json: sha256:55518db6311803757e25354e95783abaa5d10d4a4f3591ef6b8f216d749acda7
+    .claude/skills/ait-req-validation/SKILL.md: sha256:5d4b282e76f00228ea5b9aba03698328f2f14dd4d5ff01c146ad140fc2212411
+    .claude/skills/ait-req-validation/evals/result-scenarios.json: sha256:1370964dfa27b4740f23740d5bcc4f7d0206cfed975c52345cabff69c9cd916a
     .claude/skills/ait-req-validation/evals/triggers.json: sha256:51f0be0044202c0e2e11d90b11cb97e79eeddfe6b09be05a76ecb3b7f223ac0d
-    .claude/skills/ait-routing/SKILL.md: sha256:8e71fe03398b431c14f2dfb827bfe4ed17da19eafcf00660cad419552bfffd46
-    .claude/skills/ait-routing/evals/result-scenarios.json: sha256:4c805b784539ad389bda41175e0d40c657def56c265fc366cd5ab0bc7015715c
+    .claude/skills/ait-routing/SKILL.md: sha256:73b348da0a189747544c928dc98daff8643bc5add62bc2a1a0702012ef1b0eb7
+    .claude/skills/ait-routing/evals/result-scenarios.json: sha256:a259cea2d9bc3d68b737ff46e4b0ca759119e45771f56c053b7912afec702220
     .claude/skills/ait-routing/evals/triggers.json: sha256:568769476ad7b8c50c3589127f8ac1aaf31d3efce54265716cf962b29ce2750f
-    .claude/skills/ait-routing/references/complexity-in-software-development.md: sha256:086d49ffc1ec00825038ed6ff71649e938510aeb27ee9803d25171fdd6bbc75d
+    .claude/skills/ait-routing/references/complexity-in-software-development.md: sha256:7db9a46fd82f33ae2f817bb8d93dafec1c1a2a6afcef9d28a59e5225814dd84c
     .claude/skills/ait-routing/references/complexity-reduction-tools.md: sha256:e6bd34d7ac19c4c2175790bebb0a97e99ecf6886ba2d40a98dfd72681f91a838
     .claude/skills/ait-routing/references/repository-transition.md: sha256:98fe42c66384fa188333623ff486116033e49e45673279fe83b3007daa53eaa8
     .claude/skills/ait-routing/references/skill-index.md: sha256:f31bcae6e14cbd9eb5b55b9a509746f0a7806e6cd03a84272b3b707ef2b93288
-    .claude/skills/ait-routing/references/task-execution.md: sha256:6301c7023d82a59936c475e39f8e1998ee6d98fb4e5fa7318271cce62420e87d
+    .claude/skills/ait-routing/references/task-execution.md: sha256:3d49e2f504dae4215a87308c57503e5a7040516fe99241fa8f7a3536e7df56e5
     .claude/skills/ait-scrum/SKILL.md: sha256:d592e5d0f2315a2999dbacdbdf9dbd12250f2433ebb3effc32a46461a352ca1a
     .claude/skills/ait-scrum/evals/triggers.json: sha256:e04873eaeb1ca9cf70ef88ff8ecc119b9e1293bd06f7058a9e0d1d57e4968749
     .claude/skills/ait-scrum/references/adoption-scaling.md: sha256:a44f7f4f1e85978cccda2f221c46b06daadc900fcea2e9ea3053f93aa2828302
@@ -1431,15 +1431,15 @@ dependencies:
     .codex/agents/statement-extractor.toml: sha256:93a102c56805353c4124104deb3d2ef6aeec070e38cb571366789b2aec3df247
     .codex/agents/technical-writer.toml: sha256:4b2625e9a836178bf25d2d074fc7ce10876674536b82d1e7b7b2fffaa4959742
     .codex/agents/ux-specialist.toml: sha256:fd4a62def6b061a5798dd24613d2955eb25f057648ea20c3f16da87ed65195e3
-  content_hash: sha256:cf3d6dc8774eb3ce490726d2d5e53a8deb7690ebe8a9eaf2ec9c650efdc27b15
+  content_hash: sha256:376dd195abc4cab1c3e57763ce7416fe23ad71c1622094e5de3e83981814e166
   is_dev: true
   declared_license: MIT
 - repo_url: mekras/apm-marketplace
   name: ai-agent-supervisor
   host: github.com
-  resolved_commit: 5eb690f83ddefd485b52f58e71e328cde8fcaf7e
-  resolved_ref: ai-agent-supervisor--v2.12.2
-  version: 2.12.2
+  resolved_commit: 5a21237b6c14b13c505edf2dacd03a2f32b7e062
+  resolved_ref: ai-agent-supervisor--v2.12.3
+  version: 2.12.3
   virtual_path: packages/ai-agent-supervisor
   is_virtual: true
   depth: 2
@@ -2051,7 +2051,7 @@ dependencies:
     .agents/skills/ai-setup-apm/references/compatibility-history.md: sha256:aafefbbfa3b226690a24d980b62aa68da304afbfc7674befbe207b62a2d4ec73
     .agents/skills/ai-setup-apm/references/compatibility.yml: sha256:88f64b74efe0ac57f0f61e296b95844fba00ee388caf8849a90f9f1e9478632e
     .agents/skills/ai-setup-apm/references/instruction-scope.md: sha256:517633b5bb4cae1edfe68c61da8c4da16cbf46a38d0dbf3588020b716a4c5620
-    .agents/skills/ai-setup-apm/references/known-version-issues.md: sha256:4e093e7a84a52885f65e377e50d11ca12edab992f0add8bf4e3d2619e2ddfb32
+    .agents/skills/ai-setup-apm/references/known-version-issues.md: sha256:72fa853da7481076a3df3c18b638c2998116d1aa0e83ecb456d6498c7bcc79bc
     .agents/skills/ai-setup-apm/references/separate-development-install.md: sha256:71d1d05b1fc3f88693a77ac8cc521ec883129ae8a9fb328902fd834a5954cd63
     .agents/skills/ai-setup-apm/references/tooling-installers.md: sha256:38d0dc3fb12e6dab6829b335f63e133aa69e50c5a8838d10978832dc4fdd8058
     .agents/skills/ai-setup-apm/scripts/eval-tools/adapters/claude: sha256:04a44d916fde36b496ff173dac8dc765b1bb9368ead90ce93542b44da32182b9
@@ -2083,7 +2083,7 @@ dependencies:
     .agents/skills/ai-setup-apm/scripts/eval-tools/validate-trigger-evals.py: sha256:17721e65e290f9983f8939a5a516fbd2b1531d2661a34edc413eec80418b247e
     .agents/skills/ai-setup-apm/scripts/install-eval-tools: sha256:9ae9342f9d23d396b70106aebd50950e89f98379045bc62f5152226ad34d123d
     .agents/skills/ai-setup-apm/scripts/setup-apm-collection: sha256:d2fab457f790e0cb863e71be74c1e3925c8983fcb61dc0a4e52d7695b335cce4
-    .agents/skills/ai-setup-apm/scripts/validate-apm-git-boundary.py: sha256:fc07c007724d6446c093989416a7159d287fbd80ed8190633ce44e091730e99f
+    .agents/skills/ai-setup-apm/scripts/validate-apm-git-boundary.py: sha256:a23b19f4256f33d497d4c7c66987c785d3dc4b3233c5ddaf70dd2773f9e8b600
     .agents/skills/ai-setup-hooks/README.md: sha256:ffcadc9bff812c15ad3e05ee281b737dc9da93612d3294d7894aad28a5226f99
     .agents/skills/ai-setup-hooks/SKILL.md: sha256:83663144b7150aeace15568831a1d8ae559377193ac59aea9c506069ddd4d658
     .agents/skills/ai-setup-hooks/agents/openai.yaml: sha256:2fd2da9db405c778ccb6f4d80e03539e325c9005aa6a015b6b26dcb5f72c61f4
@@ -2302,7 +2302,7 @@ dependencies:
     .claude/skills/ai-setup-apm/references/compatibility-history.md: sha256:aafefbbfa3b226690a24d980b62aa68da304afbfc7674befbe207b62a2d4ec73
     .claude/skills/ai-setup-apm/references/compatibility.yml: sha256:88f64b74efe0ac57f0f61e296b95844fba00ee388caf8849a90f9f1e9478632e
     .claude/skills/ai-setup-apm/references/instruction-scope.md: sha256:517633b5bb4cae1edfe68c61da8c4da16cbf46a38d0dbf3588020b716a4c5620
-    .claude/skills/ai-setup-apm/references/known-version-issues.md: sha256:4e093e7a84a52885f65e377e50d11ca12edab992f0add8bf4e3d2619e2ddfb32
+    .claude/skills/ai-setup-apm/references/known-version-issues.md: sha256:72fa853da7481076a3df3c18b638c2998116d1aa0e83ecb456d6498c7bcc79bc
     .claude/skills/ai-setup-apm/references/separate-development-install.md: sha256:71d1d05b1fc3f88693a77ac8cc521ec883129ae8a9fb328902fd834a5954cd63
     .claude/skills/ai-setup-apm/references/tooling-installers.md: sha256:38d0dc3fb12e6dab6829b335f63e133aa69e50c5a8838d10978832dc4fdd8058
     .claude/skills/ai-setup-apm/scripts/eval-tools/adapters/claude: sha256:04a44d916fde36b496ff173dac8dc765b1bb9368ead90ce93542b44da32182b9
@@ -2334,7 +2334,7 @@ dependencies:
     .claude/skills/ai-setup-apm/scripts/eval-tools/validate-trigger-evals.py: sha256:17721e65e290f9983f8939a5a516fbd2b1531d2661a34edc413eec80418b247e
     .claude/skills/ai-setup-apm/scripts/install-eval-tools: sha256:9ae9342f9d23d396b70106aebd50950e89f98379045bc62f5152226ad34d123d
     .claude/skills/ai-setup-apm/scripts/setup-apm-collection: sha256:d2fab457f790e0cb863e71be74c1e3925c8983fcb61dc0a4e52d7695b335cce4
-    .claude/skills/ai-setup-apm/scripts/validate-apm-git-boundary.py: sha256:fc07c007724d6446c093989416a7159d287fbd80ed8190633ce44e091730e99f
+    .claude/skills/ai-setup-apm/scripts/validate-apm-git-boundary.py: sha256:a23b19f4256f33d497d4c7c66987c785d3dc4b3233c5ddaf70dd2773f9e8b600
     .claude/skills/ai-setup-hooks/README.md: sha256:ffcadc9bff812c15ad3e05ee281b737dc9da93612d3294d7894aad28a5226f99
     .claude/skills/ai-setup-hooks/SKILL.md: sha256:83663144b7150aeace15568831a1d8ae559377193ac59aea9c506069ddd4d658
     .claude/skills/ai-setup-hooks/agents/openai.yaml: sha256:2fd2da9db405c778ccb6f4d80e03539e325c9005aa6a015b6b26dcb5f72c61f4
@@ -2485,7 +2485,7 @@ dependencies:
     .claude/skills/ai-work-result-evaluation/evals/result-scenarios.json: sha256:0f0a57642528cc999c5390f266c465498404112eaae07325424e4ce785c4c6a1
     .claude/skills/ai-work-result-evaluation/evals/triggers.json: sha256:ed39ad95629b336e9d89b31ac6bbada0644f1df5c1aecbc1b1517fd003f6b594
     .claude/skills/ai-work-result-evaluation/references/work-result-evaluation.md: sha256:1baf4f21269ab900baeec61c375ef81d434d419897b78d32d0c1075e885acf37
-  content_hash: sha256:7c1288861ed5f33967b0ad26805b4bdbd6c3597ac73b6beafa6e301b8541e58e
+  content_hash: sha256:fc9f40a4ef5956dc67e29b6cc47f4042d39db1401994b00263c598adfb547956
   is_dev: true
   declared_license: MIT
 - repo_url: mekras/apm-marketplace
@@ -2549,9 +2549,9 @@ dependencies:
 - repo_url: mekras/apm-marketplace
   name: project-knowledge-corpus
   host: github.com
-  resolved_commit: 250e82f4a2d9b367f36aff2a1d7b3c7954ce5e34
-  resolved_ref: project-knowledge-corpus--v0.25.1
-  version: 0.25.1
+  resolved_commit: 4146b841dfd4b65b9a332f4659a2d8f3319e16ed
+  resolved_ref: project-knowledge-corpus--v1.0.0
+  version: 1.0.0
   virtual_path: packages/project-knowledge-corpus
   is_virtual: true
   depth: 2
@@ -3569,7 +3569,7 @@ dependencies:
     .claude/skills/transcript-analysis/agents/openai.yaml: sha256:cfeb2363e7bcfdad0909b531658048945cc6888560ae78d706f96ca078f327d3
     .claude/skills/transcript-analysis/evals/result-scenarios.json: sha256:fd20ff8a9594cdf2def183e9f4eec2e654c7eef1da8bce6ab475075ca3eec55c
     .claude/skills/transcript-analysis/evals/triggers.json: sha256:4dd2a72292e983a42abdf0e0b6b168abec1f4fec9c62c79a4f3345b8c18117a9
-  content_hash: sha256:49088576c30c161d622101a1e8e76eede7c82acb02deb1b2694a5dc9bf30d70c
+  content_hash: sha256:6d2b605b52a2d2967bf9cb581128f87330229c88c293a6dcbd1de061d501a763
   is_dev: true
   declared_license: MIT
 - repo_url: talkstream/ru-text
@@ -4480,7 +4480,7 @@ deployments:
   owners:
   - mekras/apm-marketplace/packages/ai-agent-supervisor
   active_owner: mekras/apm-marketplace/packages/ai-agent-supervisor
-  content_hash: sha256:4e093e7a84a52885f65e377e50d11ca12edab992f0add8bf4e3d2619e2ddfb32
+  content_hash: sha256:72fa853da7481076a3df3c18b638c2998116d1aa0e83ecb456d6498c7bcc79bc
 - kind: project-relative
   target: claude
   value: .claude/skills/ai-setup-apm/references/separate-development-install.md
@@ -4768,7 +4768,7 @@ deployments:
   owners:
   - mekras/apm-marketplace/packages/ai-agent-supervisor
   active_owner: mekras/apm-marketplace/packages/ai-agent-supervisor
-  content_hash: sha256:fc07c007724d6446c093989416a7159d287fbd80ed8190633ce44e091730e99f
+  content_hash: sha256:a23b19f4256f33d497d4c7c66987c785d3dc4b3233c5ddaf70dd2773f9e8b600
 - kind: project-relative
   target: claude
   value: .claude/skills/ai-setup-hooks
@@ -8386,7 +8386,7 @@ deployments:
   owners:
   - mekras/apm-marketplace/packages/ai-dev-team
   active_owner: mekras/apm-marketplace/packages/ai-dev-team
-  content_hash: sha256:bf084346fa6a50095ff1d2c5dd7a69b66d5fa67cff09815f32bfe824ad176adf
+  content_hash: sha256:833b15e3bdd4930ba588a2a0217dd335ad7391da24e333678e19a63a65f81e58
 - kind: project-relative
   target: claude
   value: .claude/skills/ait-req-specification/evals/triggers.json
@@ -8458,7 +8458,7 @@ deployments:
   owners:
   - mekras/apm-marketplace/packages/ai-dev-team
   active_owner: mekras/apm-marketplace/packages/ai-dev-team
-  content_hash: sha256:8f5552df91f37a657d160dfe0550369bbac847601330caef9e122ecb78ac5865
+  content_hash: sha256:5d4b282e76f00228ea5b9aba03698328f2f14dd4d5ff01c146ad140fc2212411
 - kind: project-relative
   target: claude
   value: .claude/skills/ait-req-validation/evals/result-scenarios.json
@@ -8467,7 +8467,7 @@ deployments:
   owners:
   - mekras/apm-marketplace/packages/ai-dev-team
   active_owner: mekras/apm-marketplace/packages/ai-dev-team
-  content_hash: sha256:55518db6311803757e25354e95783abaa5d10d4a4f3591ef6b8f216d749acda7
+  content_hash: sha256:1370964dfa27b4740f23740d5bcc4f7d0206cfed975c52345cabff69c9cd916a
 - kind: project-relative
   target: claude
   value: .claude/skills/ait-req-validation/evals/triggers.json
@@ -8494,7 +8494,7 @@ deployments:
   owners:
   - mekras/apm-marketplace/packages/ai-dev-team
   active_owner: mekras/apm-marketplace/packages/ai-dev-team
-  content_hash: sha256:8e71fe03398b431c14f2dfb827bfe4ed17da19eafcf00660cad419552bfffd46
+  content_hash: sha256:73b348da0a189747544c928dc98daff8643bc5add62bc2a1a0702012ef1b0eb7
 - kind: project-relative
   target: claude
   value: .claude/skills/ait-routing/evals/result-scenarios.json
@@ -8503,7 +8503,7 @@ deployments:
   owners:
   - mekras/apm-marketplace/packages/ai-dev-team
   active_owner: mekras/apm-marketplace/packages/ai-dev-team
-  content_hash: sha256:4c805b784539ad389bda41175e0d40c657def56c265fc366cd5ab0bc7015715c
+  content_hash: sha256:a259cea2d9bc3d68b737ff46e4b0ca759119e45771f56c053b7912afec702220
 - kind: project-relative
   target: claude
   value: .claude/skills/ait-routing/evals/triggers.json
@@ -8521,7 +8521,7 @@ deployments:
   owners:
   - mekras/apm-marketplace/packages/ai-dev-team
   active_owner: mekras/apm-marketplace/packages/ai-dev-team
-  content_hash: sha256:086d49ffc1ec00825038ed6ff71649e938510aeb27ee9803d25171fdd6bbc75d
+  content_hash: sha256:7db9a46fd82f33ae2f817bb8d93dafec1c1a2a6afcef9d28a59e5225814dd84c
 - kind: project-relative
   target: claude
   value: .claude/skills/ait-routing/references/complexity-reduction-tools.md
@@ -8557,7 +8557,7 @@ deployments:
   owners:
   - mekras/apm-marketplace/packages/ai-dev-team
   active_owner: mekras/apm-marketplace/packages/ai-dev-team
-  content_hash: sha256:6301c7023d82a59936c475e39f8e1998ee6d98fb4e5fa7318271cce62420e87d
+  content_hash: sha256:3d49e2f504dae4215a87308c57503e5a7040516fe99241fa8f7a3536e7df56e5
 - kind: project-relative
   target: claude
   value: .claude/skills/ait-scrum
@@ -13020,7 +13020,7 @@ deployments:
   owners:
   - mekras/apm-marketplace/packages/ai-agent-supervisor
   active_owner: mekras/apm-marketplace/packages/ai-agent-supervisor
-  content_hash: sha256:4e093e7a84a52885f65e377e50d11ca12edab992f0add8bf4e3d2619e2ddfb32
+  content_hash: sha256:72fa853da7481076a3df3c18b638c2998116d1aa0e83ecb456d6498c7bcc79bc
 - kind: project-relative
   target: codex
   value: .agents/skills/ai-setup-apm/references/separate-development-install.md
@@ -13308,7 +13308,7 @@ deployments:
   owners:
   - mekras/apm-marketplace/packages/ai-agent-supervisor
   active_owner: mekras/apm-marketplace/packages/ai-agent-supervisor
-  content_hash: sha256:fc07c007724d6446c093989416a7159d287fbd80ed8190633ce44e091730e99f
+  content_hash: sha256:a23b19f4256f33d497d4c7c66987c785d3dc4b3233c5ddaf70dd2773f9e8b600
 - kind: project-relative
   target: codex
   value: .agents/skills/ai-setup-hooks
@@ -16926,7 +16926,7 @@ deployments:
   owners:
   - mekras/apm-marketplace/packages/ai-dev-team
   active_owner: mekras/apm-marketplace/packages/ai-dev-team
-  content_hash: sha256:bf084346fa6a50095ff1d2c5dd7a69b66d5fa67cff09815f32bfe824ad176adf
+  content_hash: sha256:833b15e3bdd4930ba588a2a0217dd335ad7391da24e333678e19a63a65f81e58
 - kind: project-relative
   target: codex
   value: .agents/skills/ait-req-specification/evals/triggers.json
@@ -16998,7 +16998,7 @@ deployments:
   owners:
   - mekras/apm-marketplace/packages/ai-dev-team
   active_owner: mekras/apm-marketplace/packages/ai-dev-team
-  content_hash: sha256:8f5552df91f37a657d160dfe0550369bbac847601330caef9e122ecb78ac5865
+  content_hash: sha256:5d4b282e76f00228ea5b9aba03698328f2f14dd4d5ff01c146ad140fc2212411
 - kind: project-relative
   target: codex
   value: .agents/skills/ait-req-validation/evals/result-scenarios.json
@@ -17007,7 +17007,7 @@ deployments:
   owners:
   - mekras/apm-marketplace/packages/ai-dev-team
   active_owner: mekras/apm-marketplace/packages/ai-dev-team
-  content_hash: sha256:55518db6311803757e25354e95783abaa5d10d4a4f3591ef6b8f216d749acda7
+  content_hash: sha256:1370964dfa27b4740f23740d5bcc4f7d0206cfed975c52345cabff69c9cd916a
 - kind: project-relative
   target: codex
   value: .agents/skills/ait-req-validation/evals/triggers.json
@@ -17034,7 +17034,7 @@ deployments:
   owners:
   - mekras/apm-marketplace/packages/ai-dev-team
   active_owner: mekras/apm-marketplace/packages/ai-dev-team
-  content_hash: sha256:8e71fe03398b431c14f2dfb827bfe4ed17da19eafcf00660cad419552bfffd46
+  content_hash: sha256:73b348da0a189747544c928dc98daff8643bc5add62bc2a1a0702012ef1b0eb7
 - kind: project-relative
   target: codex
   value: .agents/skills/ait-routing/evals/result-scenarios.json
@@ -17043,7 +17043,7 @@ deployments:
   owners:
   - mekras/apm-marketplace/packages/ai-dev-team
   active_owner: mekras/apm-marketplace/packages/ai-dev-team
-  content_hash: sha256:4c805b784539ad389bda41175e0d40c657def56c265fc366cd5ab0bc7015715c
+  content_hash: sha256:a259cea2d9bc3d68b737ff46e4b0ca759119e45771f56c053b7912afec702220
 - kind: project-relative
   target: codex
   value: .agents/skills/ait-routing/evals/triggers.json
@@ -17061,7 +17061,7 @@ deployments:
   owners:
   - mekras/apm-marketplace/packages/ai-dev-team
   active_owner: mekras/apm-marketplace/packages/ai-dev-team
-  content_hash: sha256:086d49ffc1ec00825038ed6ff71649e938510aeb27ee9803d25171fdd6bbc75d
+  content_hash: sha256:7db9a46fd82f33ae2f817bb8d93dafec1c1a2a6afcef9d28a59e5225814dd84c
 - kind: project-relative
   target: codex
   value: .agents/skills/ait-routing/references/complexity-reduction-tools.md
@@ -17097,7 +17097,7 @@ deployments:
   owners:
   - mekras/apm-marketplace/packages/ai-dev-team
   active_owner: mekras/apm-marketplace/packages/ai-dev-team
-  content_hash: sha256:6301c7023d82a59936c475e39f8e1998ee6d98fb4e5fa7318271cce62420e87d
+  content_hash: sha256:3d49e2f504dae4215a87308c57503e5a7040516fe99241fa8f7a3536e7df56e5
 - kind: project-relative
   target: codex
   value: .agents/skills/ait-scrum
