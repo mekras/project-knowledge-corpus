@@ -120,8 +120,8 @@ def controlled_update(path: str, before: bytes, after: bytes) -> list[dict]:
     }]
 
 
-def agent_route(root: Path) -> None:
-    source = root / "knowledge" / "data" / "test-long" / "source.yml"
+def agent_route(root: Path, slug: str = "test-long") -> None:
+    source = root / "knowledge" / "data" / slug / "source.yml"
     source.write_text(
         source.read_text(encoding="utf-8").replace(
             "adapter: builtin.local-file",
@@ -129,7 +129,7 @@ def agent_route(root: Path) -> None:
             "agent_route:\n"
             "  mode: agent\n"
             "  allowed_operations: [index, fetch, verify]\n"
-            "  write_scope: [knowledge/data/test-long]\n"
+            f"  write_scope: [knowledge/data/{slug}]\n"
             "  instructions: \"Обновить индекс тестового источника.\"",
         ),
         encoding="utf-8",
@@ -231,6 +231,10 @@ def test_agent_evidence_contract() -> None:
         run(root, "--run-pipeline", expected=12)
         saved = state(root)
         before = saved["index_sync"]["after"]["TEST-LONG"]
+        saved.pop("agent_index")
+        BASE.write(root / ".local/state/corpus-pipeline.json", json.dumps(saved))
+        refused = run(root, "--record-agent-index-evidence", "TEST-LONG", "no_change", "--note", "Проверка.", expected=2)
+        assert "нет исходной карты" in refused.stderr
         items = root / "knowledge" / "data" / "test-long" / "items.yml"
         before_hash = file_digest(items)
         items.write_text(
@@ -254,6 +258,129 @@ def test_agent_evidence_contract() -> None:
         run(root, "--run-pipeline", "--agent-index-evidence", "TEST-LONG", ".local/agent-index-evidence.yml")
         if state(root)["status"] != "completed":
             raise AssertionError("valid agent evidence was rejected")
+
+
+def test_agent_records_index_evidence_in_current_run() -> None:
+    with tempfile.TemporaryDirectory() as temporary:
+        root = Path(temporary)
+        BASE.build_corpus(root)
+        BASE.write_long_source(root, coverage_units="""
+            coverage:
+              units:
+                - unit_id: chapter-1
+                  status: extracted
+        """)
+        agent_route(root)
+        BASE.reject_automated_work(root, keep_blocked=False)
+        BASE.remove_stage_commands(root, "concepts")
+        git_init(root)
+        prefix = "knowledge/data/test-long"
+        removed = root / prefix / "before.txt"
+        removed.write_text("untracked before first attempt", encoding="utf-8")
+        before_hash = file_digest(removed)
+        args = ("--record-agent-index-evidence", "TEST-LONG")
+        note = ("--note", "Rechecked the source index.")
+        run(root, *args, "no_change", *note, expected=2)
+        run(root, "--run-pipeline", expected=12)
+        first_run = state(root)["run_id"]
+
+        removed.unlink()
+        BASE.write(root / prefix / "new.txt", "untracked after first attempt\n")
+        BASE.write(root / prefix / "items.yml", """
+            items:
+              - id: TEST-LONG-NEW
+                selection_status: irrelevant
+                title: "Новая единица"
+                access: "Открытый тестовый источник."
+                status: active
+                workflow_stage: indexed
+        """)
+        run(root, *args, "no_change", *note, expected=2)
+        run(root, *args, "changed", *note)
+        evidence = state(root)["agent_index"]["sources"]["TEST-LONG"]["evidence"]
+        assert evidence["run_id"] == first_run and evidence["note"] == note[1]
+        assert evidence["before"]["paths"][f"{prefix}/before.txt"] == before_hash
+        assert f"{prefix}/new.txt" not in evidence["before"]["paths"]
+        assert evidence["after"]["paths"][f"{prefix}/new.txt"] == file_digest(root / prefix / "new.txt")
+        assert f"{prefix}/before.txt" not in evidence["after"]["paths"]
+        assert set(evidence["changed_paths"]) == {f"{prefix}/before.txt", f"{prefix}/new.txt", f"{prefix}/items.yml"}
+
+        # A manually supplied witness cannot silently omit the new file from the delta.
+        forged = yaml.safe_load(yaml.safe_dump(evidence))
+        forged["before"]["paths"][f"{prefix}/new.txt"] = forged["after"]["paths"][f"{prefix}/new.txt"]
+        forged["changed_paths"].remove(f"{prefix}/new.txt")
+        BASE.write(root / ".local/forged.yml", yaml.safe_dump(forged))
+        refusal = run(root, "--run-pipeline", "--agent-index-evidence", "TEST-LONG", ".local/forged.yml", expected=12)
+        assert "before-карта" in refusal.stdout, refusal.stdout
+        run(root, "--run-pipeline", expected=12)
+        assert "TEST-LONG" in state(root)["index_sync"]["checked_sources"]
+
+        BASE.write(root / prefix / "verified.txt", "processing result written after evidence\n")
+        stale = run(root, "--run-pipeline", expected=12)
+        assert "Агенту нужно перепроверить источник" in stale.stdout, stale.stdout
+        assert "TEST-LONG" in state(root)["index_sync"]["agent_pending"]
+        assert "TEST-LONG" not in state(root)["index_sync"]["checked_sources"]
+        run(root, *args, "no_change", *note)
+        updated = state(root)["agent_index"]["sources"]["TEST-LONG"]["evidence"]
+        assert f"{prefix}/verified.txt" in updated["before"]["paths"]
+        assert updated["changed_paths"] == []
+        run(root, "--run-pipeline", expected=12)
+        delta = next(entry for entry in state(root)["index_sync"]["delta"]["sources"] if entry["source_id"] == "TEST-LONG")
+        assert delta["added"] == ["TEST-LONG-NEW"], delta
+        BASE.write(root / ".local/concepts.md", "Понятия сверены.\n")
+        run(root, "--complete-global-stage", "concepts", "--evidence", ".local/concepts.md")
+        run(root, "--run-pipeline")
+        assert state(root)["run_id"] == first_run
+        run(root, *args, "no_change", *note, expected=2)
+
+        run(root, "--run-pipeline", expected=12)
+        assert state(root)["run_id"] != first_run
+        assert "evidence" not in state(root)["agent_index"]["sources"]["TEST-LONG"]
+        run(root, *args, "no_change", *note)
+        run(root, "--run-pipeline", expected=12)
+        assert "TEST-LONG" in state(root)["index_sync"]["checked_sources"]
+
+
+def test_agent_witness_survives_snapshot_verification() -> None:
+    with tempfile.TemporaryDirectory() as temporary:
+        root = Path(temporary)
+        BASE.build_corpus(root)
+        agent_route(root, "test")
+        BASE.reject_automated_work(root, keep_blocked=False)
+        BASE.remove_stage_commands(root, "concepts")
+        git_init(root)
+        run(root, "--run-pipeline", expected=12)
+        old_state = state(root)
+        old_state.pop("agent_index")
+        BASE.write(root / ".local/state/corpus-pipeline.json", json.dumps(old_state))
+        run(root, "--run-pipeline", expected=12)
+        assert state(root)["index_sync"]["baseline"] == old_state["index_sync"]["baseline"]
+        assert state(root)["run_id"] == old_state["run_id"]
+        run(root, "--record-agent-index-evidence", "TEST", "no_change", "--note", "Состав источника не изменился.")
+        evidence = state(root)["agent_index"]["sources"]["TEST"]["evidence"]
+
+        unit = root / "knowledge/data/test/documents/v2-complete"
+        recorder = ROOT / ".apm/skills/kc-inventory/scripts/record-snapshot-verification.py"
+        subprocess.run([
+            sys.executable, str(recorder), str(unit), str(unit / "normalized.md"),
+            "--acquisition-method", "adapter_fetch", "--verification-method", "acquisition_check",
+            "--evidence", "Original identified and compared with unchanged snapshot.",
+            "--content-scope", "full_text", "--content-match", "verified",
+            "--scope-completeness", "complete", "--overall-result", "verified",
+            "--checked-by-role", "fixture", "--checked-at", "2026-10-09",
+        ], cwd=root, check=True, capture_output=True, text=True)
+        run(root, "--run-pipeline", expected=12)
+        resumed = state(root)
+        assert resumed["agent_index"]["sources"]["TEST"]["evidence"] == evidence
+        assert "TEST" in resumed["index_sync"]["checked_sources"], resumed["index_sync"]
+        assert not resumed["index_sync"]["agent_pending"]
+        delta = next(entry for entry in resumed["index_sync"]["delta"]["sources"] if entry["source_id"] == "TEST")
+        assert delta["changed"] == delta["technical_only"], delta
+
+        card = unit / "item.yml"
+        card.write_text(card.read_text(encoding="utf-8") + "\nlocator: https://example.test/other\n", encoding="utf-8")
+        run(root, "--run-pipeline", expected=12)
+        assert state(root)["index_sync"]["agent_pending"] == ["TEST"]
 
 
 def test_adapter_failure_keeps_last_success() -> None:
@@ -654,7 +781,7 @@ def test_external_observation_survives_empty_index_and_resume() -> None:
         git_init(root)
         evidence_path = root / ".local/index-evidence.yml"
         report_path = root / ".local/reports/impact-findings.yml"
-        args = ("--run-pipeline", "--agent-index-evidence", "TEST", ".local/index-evidence.yml")
+        args = ("--run-pipeline",)
         close = ("--complete-global-stage", "impact_audit", "--evidence", ".local/reports/impact-findings.yml")
 
         def observation(size: int) -> dict:
@@ -666,16 +793,21 @@ def test_external_observation_survives_empty_index_and_resume() -> None:
         def witness(observed: dict, version: int = 2) -> None:
             current = state(root)
             sync = current["index_sync"]
-            manifest = controller.scoped_file_manifest(root, ["knowledge/data/test"])
             previous = sync.get("baseline_observations", {}).get("TEST", {}).get("units", {})
+            if version == 2:
+                result = "changed" if previous != observed["units"] else "no_change"
+                observation_file = ".local/observation.yml"
+                BASE.write(root / observation_file, yaml.safe_dump(observed))
+                run(root, "--record-agent-index-evidence", "TEST", result,
+                    "--note", "Inspected provider navigation and associated assets.", "--observation", observation_file)
+                return
+            manifest = controller.scoped_file_manifest(root, ["knowledge/data/test"])
             data = {"contract_version": version, "run_id": current["run_id"], "source_id": "TEST",
                     "source_locator": source["locator"], "operation": "index",
                     "allowed_write_scope": ["knowledge/data/test"], "checked_paths": list(manifest),
                     "changed_paths": [], "before": {"snapshot_hash": digest(sync["baseline"]["TEST"]), "paths": manifest},
                     "after": {"snapshot_hash": digest({}), "paths": manifest},
-                    "result": "changed" if version == 2 and previous != observed["units"] else "no_change"}
-            if version == 2:
-                data["observation"] = observed
+                    "result": "no_change"}
             evidence_path.write_text(yaml.safe_dump(data), encoding="utf-8")
 
         def findings(ids: list[str], categories: list[str], *, proposal: bool = False) -> None:
@@ -691,10 +823,12 @@ def test_external_observation_survives_empty_index_and_resume() -> None:
         first = run(root, "--run-pipeline", expected=12)
         assert state(root).get("index_sync") is not None, first.stdout + first.stderr
         assert state(root)["reason_code"] == "agent_index_evidence_required"
+        missing = run(root, "--record-agent-index-evidence", "TEST", "no_change", "--note", "Checked.", expected=2)
+        assert "нужен --observation" in missing.stderr
         witness(observation(9), version=1)
         # An external reference without observation stays unchecked; the pass goes on.
         # The refusal names the evidence version and the contract section the agent needs.
-        refused = run(root, *args, expected=12).stdout
+        refused = run(root, *args, "--agent-index-evidence", "TEST", ".local/index-evidence.yml", expected=12).stdout
         assert "свидетельство агента версии 2" in refused, refused
         assert "Наблюдение внешнего источника" in refused, refused
         assert [entry["source_id"] for entry in state(root)["index_sync"]["unchecked_sources"]] == ["TEST"]
@@ -871,8 +1005,11 @@ def test_agent_reports_unavailable_source() -> None:
         entry = state(root)["index_sync"]["unchecked_sources"][0]
         if entry["kind"] != "failure" or "двух" not in entry["reason"]:
             raise AssertionError("one failed attempt was accepted as source unavailability")
-        unavailable(["curl: домен не найден", "загрузчик страниц: тайм-аут"])
-        run(root, *args, expected=21)
+        record = ("--record-agent-index-evidence", "TEST-LONG", "unavailable", "--note", "Доступ восстановить не удалось.")
+        first_attempt = ("--access-attempt", "curl: домен не найден")
+        run(root, *record, *first_attempt, expected=2)
+        run(root, *record, *first_attempt, "--access-attempt", "загрузчик страниц: тайм-аут")
+        run(root, "--run-pipeline", expected=21)
         current = state(root)
         entry = current["index_sync"]["unchecked_sources"][0]
         if current["status"] != "environment_limited" or entry["kind"] != "environment":
@@ -887,7 +1024,22 @@ def test_previous_impact_report_does_not_fail_pending_review() -> None:
         root = Path(temporary)
         shutil.copytree(fixture, root, dirs_exist_ok=True)
         BASE.write(root / ".gitignore", ".local/\n")
+        BASE.write(root / "knowledge/data/fixture/check.md", "api_key=synthetic-test-value\n")
+        BASE.write(root / "knowledge/operational-check.yml", """
+            rules:
+              - kind: access-secret
+                path: data/fixture/check.md
+                action: suppress
+                reason: "Синтетическое значение проверки."
+        """)
+        BASE.write(root / "knowledge/empty-policy.yml", "rules: []\n")
+        operations_path = root / "operations.yml"
+        operations = yaml.safe_load(operations_path.read_text(encoding="utf-8"))
+        operations["operational_check"] = {"policy": "knowledge/operational-check.yml"}
+        BASE.write(operations_path, yaml.safe_dump(operations))
         git_init(root)
+        run(root, "--operational-check")
+        run(root, "--operational-check", "--operational-policy", "knowledge/empty-policy.yml", expected=1)
         report_path = root / ".local/impact.yml"
         previous_report = report_path.read_text(encoding="utf-8")
         run(root, "--run-pipeline")
@@ -914,7 +1066,7 @@ def test_previous_impact_report_does_not_fail_pending_review() -> None:
 
         close_impact = ("--complete-global-stage", "impact_audit", "--evidence", ".local/impact.yml")
         refused = run(root, *close_impact, expected=2)
-        assert "вне текущей дельты источника" in refused.stderr
+        assert "Указаны категории added. Ожидается: CARD-X: changed." in refused.stderr
         assert state(root)["completed_global_stages"] == ["concepts"]
         assert report_path.read_text(encoding="utf-8") == previous_report
 
@@ -1020,6 +1172,8 @@ def main() -> int:
     test_agent_reports_unavailable_source()
     test_negative_selection_is_not_content()
     test_agent_evidence_contract()
+    test_agent_records_index_evidence_in_current_run()
+    test_agent_witness_survives_snapshot_verification()
     test_adapter_failure_keeps_last_success()
     test_index_rebuild_recovers_after_interrupt()
     test_apply_now_requires_artifact_evidence()
