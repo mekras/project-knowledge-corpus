@@ -7,6 +7,7 @@ import hashlib
 import importlib.util
 import json
 import base64
+from copy import deepcopy
 import subprocess
 import shutil
 import sys
@@ -339,6 +340,61 @@ def test_agent_records_index_evidence_in_current_run() -> None:
         run(root, *args, "no_change", *note)
         run(root, "--run-pipeline", expected=12)
         assert "TEST-LONG" in state(root)["index_sync"]["checked_sources"]
+
+
+def test_agent_index_evidence_with_file_write_scope() -> None:
+    with tempfile.TemporaryDirectory() as temporary:
+        root = Path(temporary)
+        BASE.build_corpus(root)
+        agent_route(root, "test")
+        BASE.reject_automated_work(root, keep_blocked=False)
+        BASE.remove_stage_commands(root, "concepts")
+        scope = [
+            "knowledge/data/test/items.yml",
+            "knowledge/data/test/documents/v2-complete/item.yml",
+        ]
+        neighbour = "knowledge/data/test/documents/v2-complete/normalized.md"
+        card_path = root / "knowledge/data/test/source.yml"
+        card = yaml.safe_load(card_path.read_text(encoding="utf-8"))
+        card["agent_route"]["write_scope"] = scope
+        BASE.write(card_path, yaml.safe_dump(card, allow_unicode=True))
+        git_init(root)
+
+        before = {path: file_digest(root / path) for path in scope}
+        run(root, "--run-pipeline", expected=12)
+        for path in scope:
+            file = root / path
+            content = file.read_text(encoding="utf-8")
+            file.write_text(
+                content.replace("Историческое утверждение без записанной внешней сверки", "Уточнённый заголовок"),
+                encoding="utf-8",
+            )
+        run(root, "--record-agent-index-evidence", "TEST", "changed", "--note", "Сверены индекс и карточка.")
+        saved = state(root)
+        evidence = saved["agent_index"]["sources"]["TEST"]["evidence"]
+        assert evidence["before"]["paths"] == before
+        assert evidence["after"]["paths"] == {path: file_digest(root / path) for path in scope}
+        assert set(evidence["checked_paths"]) == set(evidence["changed_paths"]) == set(scope)
+
+        state_path = root / ".local/state/corpus-pipeline.json"
+        evidence_path = ".local/agent-index-scope.yml"
+        for capture_available in (True, False):
+            attempt_state = dict(saved)
+            invalid = deepcopy(evidence)
+            invalid["changed_paths"].append(neighbour)
+            if not capture_available:
+                # В старом проходе ложное удаление согласуется с переданными картами.
+                del attempt_state["agent_index"]
+                invalid["before"]["paths"][neighbour] = file_digest(root / neighbour)
+            BASE.write(state_path, json.dumps(attempt_state))
+            BASE.write(root / evidence_path, yaml.safe_dump(invalid, allow_unicode=True))
+            refusal = run(root, "--run-pipeline", "--agent-index-evidence", "TEST", evidence_path, expected=12)
+            assert "путь вне разрешённой области записи" in refusal.stdout, refusal.stdout
+            assert "TEST" not in state(root)["index_sync"]["checked_sources"]
+
+        BASE.write(state_path, json.dumps(saved))
+        run(root, "--run-pipeline", expected=12)
+        assert "TEST" in state(root)["index_sync"]["checked_sources"]
 
 
 def test_agent_witness_survives_snapshot_verification() -> None:
@@ -1173,6 +1229,7 @@ def main() -> int:
     test_negative_selection_is_not_content()
     test_agent_evidence_contract()
     test_agent_records_index_evidence_in_current_run()
+    test_agent_index_evidence_with_file_write_scope()
     test_agent_witness_survives_snapshot_verification()
     test_adapter_failure_keeps_last_success()
     test_index_rebuild_recovers_after_interrupt()
