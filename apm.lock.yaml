@@ -1,5 +1,5 @@
 lockfile_version: '1'
-generated_at: '2026-12-03T15:09:13.541596+00:00'
+generated_at: '2026-12-03T20:53:27.092179+00:00'
 apm_version: 0.33.0
 dependencies:
 - repo_url: mekras/apm-marketplace
@@ -3092,11 +3092,11 @@ dependencies:
     .agents/skills/kc-concepts/evals/triggers.json: sha256:3435358465c5cdb8fd478755a4ad4f3dc2b0b3d36d8bf87802a37224adf9d564
     .agents/skills/kc-concepts/references/concept-record.md: sha256:b427f5f2d44f0805c3ff869063b21d18074da3ba9754a082c52f7ea1349a885f
     .agents/skills/kc-impact-audit/README.md: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    .agents/skills/kc-impact-audit/SKILL.md: sha256:65521089fb0aca2290de5af710974d2067baf32a15bd4f2afaf5e0d25c86741c
+    .agents/skills/kc-impact-audit/SKILL.md: sha256:f114254da81dc1082350fd12a9db11616be0189d6d451a8e6bdd7fec4816bb79
     .agents/skills/kc-impact-audit/agents/openai.yaml: sha256:026fd8ed9bd708e3a705acec799fdc5a599732015d6ab9fd0878d1913b427d06
-    .agents/skills/kc-impact-audit/evals/result-scenarios.json: sha256:a4078b0ec0b47a898b4b3e829f0f6bfe024593ca2934b657089b915aa5a785e5
+    .agents/skills/kc-impact-audit/evals/result-scenarios.json: sha256:f6ebdea608a377062c505cc260294aa856846684d6b0d12d54f4e7f3fff24900
     .agents/skills/kc-impact-audit/evals/triggers.json: sha256:3141e1d4ee537984a40e42e6d3f5c2054a284b77700b65d2f64a210cee5ef3f5
-    .agents/skills/kc-impact-audit/references/impact-report.md: sha256:ce2414ba0783b6a1324d1a74f16087a4a24356c67768592cb8322aa81159e999
+    .agents/skills/kc-impact-audit/references/impact-report.md: sha256:91fe98d68eb17a3f2be3579c51aabc4386376be0395eeb5c9391c4cc12ac202d
     .agents/skills/kc-inventory/README.md: sha256:386365c2df45c0a5f0aa522a9d59cec4ad159a17f92fc2870d1e1ff4ebc95a8a
     .agents/skills/kc-inventory/SKILL.md: sha256:4e12bc8988f93444c8042e81e59b5b4959941cdbf9f9cde3b4821f93bceb9639
     .agents/skills/kc-inventory/agents/openai.yaml: sha256:c5616a693609c607ce667d2b3bfd76fa534bd29cc07d7c7665af0b7c3a39dbac
@@ -3337,11 +3337,11 @@ dependencies:
     .claude/skills/kc-concepts/evals/triggers.json: sha256:3435358465c5cdb8fd478755a4ad4f3dc2b0b3d36d8bf87802a37224adf9d564
     .claude/skills/kc-concepts/references/concept-record.md: sha256:b427f5f2d44f0805c3ff869063b21d18074da3ba9754a082c52f7ea1349a885f
     .claude/skills/kc-impact-audit/README.md: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    .claude/skills/kc-impact-audit/SKILL.md: sha256:65521089fb0aca2290de5af710974d2067baf32a15bd4f2afaf5e0d25c86741c
+    .claude/skills/kc-impact-audit/SKILL.md: sha256:f114254da81dc1082350fd12a9db11616be0189d6d451a8e6bdd7fec4816bb79
     .claude/skills/kc-impact-audit/agents/openai.yaml: sha256:026fd8ed9bd708e3a705acec799fdc5a599732015d6ab9fd0878d1913b427d06
-    .claude/skills/kc-impact-audit/evals/result-scenarios.json: sha256:a4078b0ec0b47a898b4b3e829f0f6bfe024593ca2934b657089b915aa5a785e5
+    .claude/skills/kc-impact-audit/evals/result-scenarios.json: sha256:f6ebdea608a377062c505cc260294aa856846684d6b0d12d54f4e7f3fff24900
     .claude/skills/kc-impact-audit/evals/triggers.json: sha256:3141e1d4ee537984a40e42e6d3f5c2054a284b77700b65d2f64a210cee5ef3f5
-    .claude/skills/kc-impact-audit/references/impact-report.md: sha256:ce2414ba0783b6a1324d1a74f16087a4a24356c67768592cb8322aa81159e999
+    .claude/skills/kc-impact-audit/references/impact-report.md: sha256:91fe98d68eb17a3f2be3579c51aabc4386376be0395eeb5c9391c4cc12ac202d
     .claude/skills/kc-inventory/README.md: sha256:386365c2df45c0a5f0aa522a9d59cec4ad159a17f92fc2870d1e1ff4ebc95a8a
     .claude/skills/kc-inventory/SKILL.md: sha256:4e12bc8988f93444c8042e81e59b5b4959941cdbf9f9cde3b4821f93bceb9639
     .claude/skills/kc-inventory/agents/openai.yaml: sha256:c5616a693609c607ce667d2b3bfd76fa534bd29cc07d7c7665af0b7c3a39dbac
@@ -9582,7 +9582,7 @@ deployments:
   - mekras/apm-marketplace/packages/project-knowledge-corpus
   - .
   active_owner: mekras/apm-marketplace/packages/project-knowledge-corpus
-  content_hash: sha256:65521089fb0aca2290de5af710974d2067baf32a15bd4f2afaf5e0d25c86741c
+  content_hash: sha256:f114254da81dc1082350fd12a9db11616be0189d6d451a8e6bdd7fec4816bb79
 - kind: project-relative
   target: claude
   value: .claude/skills/kc-impact-audit/agents/openai.yaml
@@ -9602,7 +9602,7 @@ deployments:
   - mekras/apm-marketplace/packages/project-knowledge-corpus
   - .
   active_owner: mekras/apm-marketplace/packages/project-knowledge-corpus
-  content_hash: sha256:a4078b0ec0b47a898b4b3e829f0f6bfe024593ca2934b657089b915aa5a785e5
+  content_hash: sha256:f6ebdea608a377062c505cc260294aa856846684d6b0d12d54f4e7f3fff24900
 - kind: project-relative
   target: claude
   value: .claude/skills/kc-impact-audit/evals/triggers.json
@@ -9622,7 +9622,7 @@ deployments:
   - mekras/apm-marketplace/packages/project-knowledge-corpus
   - .
   active_owner: mekras/apm-marketplace/packages/project-knowledge-corpus
-  content_hash: sha256:ce2414ba0783b6a1324d1a74f16087a4a24356c67768592cb8322aa81159e999
+  content_hash: sha256:91fe98d68eb17a3f2be3579c51aabc4386376be0395eeb5c9391c4cc12ac202d
 - kind: project-relative
   target: claude
   value: .claude/skills/kc-inventory
@@ -18122,7 +18122,7 @@ deployments:
   - mekras/apm-marketplace/packages/project-knowledge-corpus
   - .
   active_owner: mekras/apm-marketplace/packages/project-knowledge-corpus
-  content_hash: sha256:65521089fb0aca2290de5af710974d2067baf32a15bd4f2afaf5e0d25c86741c
+  content_hash: sha256:f114254da81dc1082350fd12a9db11616be0189d6d451a8e6bdd7fec4816bb79
 - kind: project-relative
   target: codex
   value: .agents/skills/kc-impact-audit/agents/openai.yaml
@@ -18142,7 +18142,7 @@ deployments:
   - mekras/apm-marketplace/packages/project-knowledge-corpus
   - .
   active_owner: mekras/apm-marketplace/packages/project-knowledge-corpus
-  content_hash: sha256:a4078b0ec0b47a898b4b3e829f0f6bfe024593ca2934b657089b915aa5a785e5
+  content_hash: sha256:f6ebdea608a377062c505cc260294aa856846684d6b0d12d54f4e7f3fff24900
 - kind: project-relative
   target: codex
   value: .agents/skills/kc-impact-audit/evals/triggers.json
@@ -18162,7 +18162,7 @@ deployments:
   - mekras/apm-marketplace/packages/project-knowledge-corpus
   - .
   active_owner: mekras/apm-marketplace/packages/project-knowledge-corpus
-  content_hash: sha256:ce2414ba0783b6a1324d1a74f16087a4a24356c67768592cb8322aa81159e999
+  content_hash: sha256:91fe98d68eb17a3f2be3579c51aabc4386376be0395eeb5c9391c4cc12ac202d
 - kind: project-relative
   target: codex
   value: .agents/skills/kc-inventory
@@ -21521,11 +21521,11 @@ local_deployed_file_hashes:
   .agents/skills/kc-concepts/evals/triggers.json: sha256:3435358465c5cdb8fd478755a4ad4f3dc2b0b3d36d8bf87802a37224adf9d564
   .agents/skills/kc-concepts/references/concept-record.md: sha256:b427f5f2d44f0805c3ff869063b21d18074da3ba9754a082c52f7ea1349a885f
   .agents/skills/kc-impact-audit/README.md: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-  .agents/skills/kc-impact-audit/SKILL.md: sha256:65521089fb0aca2290de5af710974d2067baf32a15bd4f2afaf5e0d25c86741c
+  .agents/skills/kc-impact-audit/SKILL.md: sha256:f114254da81dc1082350fd12a9db11616be0189d6d451a8e6bdd7fec4816bb79
   .agents/skills/kc-impact-audit/agents/openai.yaml: sha256:026fd8ed9bd708e3a705acec799fdc5a599732015d6ab9fd0878d1913b427d06
-  .agents/skills/kc-impact-audit/evals/result-scenarios.json: sha256:a4078b0ec0b47a898b4b3e829f0f6bfe024593ca2934b657089b915aa5a785e5
+  .agents/skills/kc-impact-audit/evals/result-scenarios.json: sha256:f6ebdea608a377062c505cc260294aa856846684d6b0d12d54f4e7f3fff24900
   .agents/skills/kc-impact-audit/evals/triggers.json: sha256:3141e1d4ee537984a40e42e6d3f5c2054a284b77700b65d2f64a210cee5ef3f5
-  .agents/skills/kc-impact-audit/references/impact-report.md: sha256:ce2414ba0783b6a1324d1a74f16087a4a24356c67768592cb8322aa81159e999
+  .agents/skills/kc-impact-audit/references/impact-report.md: sha256:91fe98d68eb17a3f2be3579c51aabc4386376be0395eeb5c9391c4cc12ac202d
   .agents/skills/kc-inventory/README.md: sha256:386365c2df45c0a5f0aa522a9d59cec4ad159a17f92fc2870d1e1ff4ebc95a8a
   .agents/skills/kc-inventory/SKILL.md: sha256:4e12bc8988f93444c8042e81e59b5b4959941cdbf9f9cde3b4821f93bceb9639
   .agents/skills/kc-inventory/agents/openai.yaml: sha256:c5616a693609c607ce667d2b3bfd76fa534bd29cc07d7c7665af0b7c3a39dbac
@@ -21771,11 +21771,11 @@ local_deployed_file_hashes:
   .claude/skills/kc-concepts/evals/triggers.json: sha256:3435358465c5cdb8fd478755a4ad4f3dc2b0b3d36d8bf87802a37224adf9d564
   .claude/skills/kc-concepts/references/concept-record.md: sha256:b427f5f2d44f0805c3ff869063b21d18074da3ba9754a082c52f7ea1349a885f
   .claude/skills/kc-impact-audit/README.md: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-  .claude/skills/kc-impact-audit/SKILL.md: sha256:65521089fb0aca2290de5af710974d2067baf32a15bd4f2afaf5e0d25c86741c
+  .claude/skills/kc-impact-audit/SKILL.md: sha256:f114254da81dc1082350fd12a9db11616be0189d6d451a8e6bdd7fec4816bb79
   .claude/skills/kc-impact-audit/agents/openai.yaml: sha256:026fd8ed9bd708e3a705acec799fdc5a599732015d6ab9fd0878d1913b427d06
-  .claude/skills/kc-impact-audit/evals/result-scenarios.json: sha256:a4078b0ec0b47a898b4b3e829f0f6bfe024593ca2934b657089b915aa5a785e5
+  .claude/skills/kc-impact-audit/evals/result-scenarios.json: sha256:f6ebdea608a377062c505cc260294aa856846684d6b0d12d54f4e7f3fff24900
   .claude/skills/kc-impact-audit/evals/triggers.json: sha256:3141e1d4ee537984a40e42e6d3f5c2054a284b77700b65d2f64a210cee5ef3f5
-  .claude/skills/kc-impact-audit/references/impact-report.md: sha256:ce2414ba0783b6a1324d1a74f16087a4a24356c67768592cb8322aa81159e999
+  .claude/skills/kc-impact-audit/references/impact-report.md: sha256:91fe98d68eb17a3f2be3579c51aabc4386376be0395eeb5c9391c4cc12ac202d
   .claude/skills/kc-inventory/README.md: sha256:386365c2df45c0a5f0aa522a9d59cec4ad159a17f92fc2870d1e1ff4ebc95a8a
   .claude/skills/kc-inventory/SKILL.md: sha256:4e12bc8988f93444c8042e81e59b5b4959941cdbf9f9cde3b4821f93bceb9639
   .claude/skills/kc-inventory/agents/openai.yaml: sha256:c5616a693609c607ce667d2b3bfd76fa534bd29cc07d7c7665af0b7c3a39dbac
